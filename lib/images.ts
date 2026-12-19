@@ -8,9 +8,9 @@
 export const imageSlots = {
   hero: {
     src: "/photos/hero.jpg",
-    label: "Nikah floral still life",
+    label: "M · A monogram backdrop",
     mark: "M · A",
-    alt: "Ivory garden roses and olive branches in a travertine urn with an antique gold ribbon against warm plaster",
+    alt: "Deep emerald plaster wedding backdrop embossed with a gold M · A monogram in warm sunlight",
   },
   groom: {
     src: null,
@@ -19,7 +19,7 @@ export const imageSlots = {
     alt: "Portrait of Adeyinka Abdulafeez",
   },
   bride: {
-    src: null,
+    src: "/photos/image1.jpeg",
     label: "Bride portrait",
     mark: "M",
     alt: "Portrait of Morenikeji Aisha",
