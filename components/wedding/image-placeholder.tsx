@@ -7,7 +7,7 @@ const ratios = {
   landscape: "aspect-[4/3]",
   couple: "aspect-[5/4]",
   gallery: "aspect-[16/9] sm:aspect-[21/9]",
-  hero: "h-full min-h-[280px] lg:min-h-full",
+  hero: "h-full min-h-[280px]",
 } as const;
 
 export function ImagePlaceholder({
@@ -30,7 +30,7 @@ export function ImagePlaceholder({
   const slot = getImageSlot(id);
 
   return (
-    <figure className={cn("relative", className)}>
+    <figure className={cn("relative", ratio === "hero" && "h-full", className)}>
       {treatment === "framed" ? (
         <span
           aria-hidden="true"
