@@ -69,7 +69,7 @@ export function ImagePlaceholder({
                 {slot.label}
               </span>
               <span className="text-[0.62rem] uppercase tracking-[0.22em] text-gold-ink">
-                To come
+                24 · 04 · 2027
               </span>
             </span>
           </div>

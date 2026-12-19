@@ -10,37 +10,37 @@ export const imageSlots = {
     src: null,
     label: "Couple portrait",
     mark: "M · A",
-    alt: "Portrait of Morenikeji Aisha and Adeyinka Abdulafeez, still to be added",
+    alt: "Portrait of Morenikeji Aisha and Adeyinka Abdulafeez",
   },
   groom: {
     src: null,
     label: "Groom portrait",
     mark: "A",
-    alt: "Portrait of Adeyinka Abdulafeez, still to be added",
+    alt: "Portrait of Adeyinka Abdulafeez",
   },
   bride: {
     src: null,
     label: "Bride portrait",
     mark: "M",
-    alt: "Portrait of Morenikeji Aisha, still to be added",
+    alt: "Portrait of Morenikeji Aisha",
   },
   couple: {
     src: null,
     label: "Couple photograph",
     mark: "M · A",
-    alt: "Photograph of Morenikeji and Adeyinka together, still to be added",
+    alt: "Photograph of Morenikeji and Adeyinka together",
   },
   venue: {
     src: null,
     label: "Venue photograph",
     mark: "ICC",
-    alt: "Photograph of the International Conference Centre, Lagos, still to be added",
+    alt: "Photograph of the International Conference Centre, Lagos",
   },
   gallery: {
     src: null,
     label: "Wedding gallery",
     mark: "",
-    alt: "Wedding gallery photograph, still to be added",
+    alt: "Wedding gallery of Morenikeji and Adeyinka",
   },
 } as const;
 

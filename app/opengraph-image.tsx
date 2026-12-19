@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { wedding } from "@/lib/wedding";
 
-export const alt = `${wedding.bride.first} and ${wedding.groom.first}, 26 April 2027`;
+export const alt = `${wedding.bride.first} and ${wedding.groom.first}, ${wedding.date.day} ${wedding.date.month} ${wedding.date.year}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
           <span style={{ color: "#6F552C" }}>& {wedding.groom.first}</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>
-          <span>26 April 2027</span>
+          <span>{wedding.date.day} {wedding.date.month} {wedding.date.year}</span>
           <span>10:00 AM</span>
         </div>
       </div>

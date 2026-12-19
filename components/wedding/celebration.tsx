@@ -6,18 +6,28 @@ import { wedding } from "@/lib/wedding";
 
 export function Celebration() {
   return (
-    <section id="celebration" data-nav-theme="light" className="bg-ivory py-24 sm:py-32 lg:py-40">
+    <section id="celebration" data-nav-theme="light" className="relative overflow-x-clip bg-ivory py-24 sm:py-32 lg:py-40">
       <div className="mx-auto grid max-w-[1380px] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:px-14">
-        <Reveal className="lg:col-span-5">
-          <Eyebrow>The celebration</Eyebrow>
-          <p className="mt-10 font-display text-3xl italic text-emerald/80">{wedding.date.weekday}</p>
-          <p className="font-display text-[clamp(7.5rem,16vw,13.5rem)] leading-[0.78] tracking-[-0.05em] text-emerald">
-            {wedding.date.day}
-          </p>
-          <p className="font-display text-[clamp(3rem,5vw,4.8rem)] italic leading-none text-emerald">
-            {wedding.date.month}
-          </p>
-          <p className="mt-4 text-[0.72rem] uppercase tracking-[0.42em] text-gold-ink">{wedding.date.year}</p>
+        <Reveal className="relative lg:col-span-5">
+          <span
+            aria-hidden="true"
+            lang="ar"
+            dir="rtl"
+            className="pointer-events-none absolute top-14 left-24 select-none font-arabic text-[clamp(10.5rem,22vw,18rem)] leading-none text-gold/[0.14] sm:left-28"
+          >
+            {wedding.date.dayArabic}
+          </span>
+          <div className="relative">
+            <Eyebrow>The celebration</Eyebrow>
+            <p className="mt-10 font-display text-3xl italic text-emerald/80">{wedding.date.weekday}</p>
+            <p className="font-display text-[clamp(7.5rem,16vw,13.5rem)] leading-[0.78] tracking-[-0.05em] text-emerald">
+              {wedding.date.day}
+            </p>
+            <p className="font-display text-[clamp(3rem,5vw,4.8rem)] italic leading-none text-emerald">
+              {wedding.date.month}
+            </p>
+            <p className="mt-4 text-[0.72rem] uppercase tracking-[0.42em] text-gold-ink">{wedding.date.year}</p>
+          </div>
         </Reveal>
 
         <Reveal className="flex flex-col justify-end lg:col-span-6 lg:col-start-7" delay={0.08}>
@@ -74,6 +84,45 @@ export function Celebration() {
             treatment="plain"
             sizes="(min-width: 1024px) 52vw, 100vw"
           />
+        </Reveal>
+      </div>
+
+      <div className="mx-auto mt-24 max-w-[1380px] px-5 sm:px-8 lg:mt-32 lg:px-14">
+        <div className="grid gap-14 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <Eyebrow>Order of the day</Eyebrow>
+            <h2 className="mt-6 font-display text-[clamp(2.4rem,4vw,3.8rem)] italic leading-[0.95] tracking-[-0.03em] text-emerald">
+              A morning of prayer, vows, and fellowship.
+            </h2>
+          </Reveal>
+
+          <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.08}>
+            <ol className="divide-y divide-gold/60 border-y border-gold/60">
+              {wedding.schedule.map((item) => (
+                <li key={item.time} className="grid gap-3 py-6 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+                  <p className="text-[0.72rem] uppercase tracking-[0.26em] text-gold-ink tabular-nums">
+                    {item.time}
+                  </p>
+                  <div>
+                    <h3 className="font-display text-2xl leading-snug text-emerald">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-charcoal/80">{item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        </div>
+
+        <Reveal className="mt-20 grid gap-8 border-t border-gold/60 pt-12 md:grid-cols-3 lg:mt-24" delay={0.08}>
+          {wedding.notes.map((note) => (
+            <div key={note.label}>
+              <p className="text-[0.66rem] uppercase tracking-[0.3em] text-moss">{note.label}</p>
+              <h3 className="mt-3 font-display text-[clamp(1.65rem,2.4vw,2.1rem)] leading-tight text-emerald">
+                {note.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-charcoal/80">{note.detail}</p>
+            </div>
+          ))}
         </Reveal>
       </div>
     </section>

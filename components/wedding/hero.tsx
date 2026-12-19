@@ -18,6 +18,19 @@ export function Hero() {
       data-nav-theme="light"
       className="relative grid min-h-svh grid-cols-1 overflow-x-clip bg-ivory lg:grid-cols-[minmax(0,1.18fr)_minmax(300px,0.82fr)] lg:grid-rows-[1fr_auto]"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      >
+        <span
+          lang="ar"
+          dir="rtl"
+          className="font-arabic absolute right-3 top-20 text-[clamp(13rem,32vw,28rem)] leading-none text-gold/[0.13] sm:right-8 lg:right-[42%] lg:top-16"
+        >
+          {wedding.date.dayArabic}
+        </span>
+      </div>
+
       <div className="relative z-10 flex flex-col justify-end px-5 pt-28 sm:px-8 lg:col-start-1 lg:row-start-1 lg:px-14 lg:pt-32 lg:pb-6">
         <motion.p
           className="text-[0.68rem] uppercase tracking-[0.34em] text-moss"
@@ -97,7 +110,7 @@ export function Hero() {
           <p className="mt-3 hidden text-[0.62rem] uppercase tracking-[0.28em] text-moss lg:block">
             {wedding.celebration}
             <span className="px-2 text-gold">·</span>
-            Portrait forthcoming
+            {wedding.hashtag}
           </p>
         </motion.div>
       </div>
