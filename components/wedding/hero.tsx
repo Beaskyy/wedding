@@ -96,7 +96,7 @@ export function Hero() {
 
       <div className="relative z-10 order-2 px-5 py-2 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:px-0 lg:py-24 lg:pr-6">
         <motion.div
-          className="h-full"
+          className="flex h-full flex-col"
           {...riseMotion(rise, 0.12, 18)}
         >
           <ImagePlaceholder
@@ -105,7 +105,8 @@ export function Hero() {
             treatment="framed"
             priority
             sizes="(min-width: 1024px) 42vw, 92vw"
-            frameClassName="h-[38vh] min-h-[240px] lg:h-full"
+            className="min-h-[260px] flex-1 lg:min-h-[480px]"
+            frameClassName="h-[38vh] min-h-[240px] lg:h-[calc(100%-0.75rem)]"
           />
           <p className="mt-3 hidden text-[0.62rem] uppercase tracking-[0.28em] text-moss lg:block">
             {wedding.celebration}

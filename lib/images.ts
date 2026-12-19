@@ -7,10 +7,10 @@
  */
 export const imageSlots = {
   hero: {
-    src: null,
-    label: "Couple portrait",
+    src: "/photos/hero.jpg",
+    label: "Nikah floral still life",
     mark: "M · A",
-    alt: "Portrait of Morenikeji Aisha and Adeyinka Abdulafeez",
+    alt: "Ivory garden roses and olive branches in a travertine urn with an antique gold ribbon against warm plaster",
   },
   groom: {
     src: null,
