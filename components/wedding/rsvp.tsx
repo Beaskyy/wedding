@@ -72,7 +72,7 @@ export function Rsvp() {
         ) : (
           <form noValidate onSubmit={onSubmit} className="mx-auto max-w-xl" aria-busy={status === "submitting"}>
             <p className="max-w-md text-sm leading-relaxed text-moss">
-              Your reply is checked here and passed to the invitation’s submission handler. It is not stored until a guest book is connected.
+              Kindly let us know if you will be joining us in Lagos so we can prepare a warm welcome for you and your family.
             </p>
 
             {formError ? (
@@ -238,7 +238,9 @@ function Success({ fields, onRevise }: { fields: Fields; onRevise: () => void })
         </blockquote>
       ) : null}
       <p className="mt-8 max-w-md text-sm leading-relaxed text-moss">
-        This reply has been accepted by the invitation. It has not been written into a guest book — that connection is still to be made.
+        {attending
+          ? "Jazakumullahu khayran for your response. We look forward to celebrating this blessed day with you in Lagos."
+          : "Thank you for letting us know. Your love and prayers mean the world to us as we begin our life together."}
       </p>
       <button
         type="button"

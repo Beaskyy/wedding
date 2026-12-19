@@ -14,13 +14,14 @@ export const wedding = {
   celebration: "Nikah",
   date: {
     /** 10:00 in Africa/Lagos, which is UTC+1 with no daylight saving. */
-    iso: "2027-04-26T10:00:00+01:00",
+    iso: "2027-04-24T10:00:00+01:00",
     timeZone: "Africa/Lagos",
-    weekday: "Monday",
-    day: "26",
+    weekday: "Saturday",
+    day: "24",
+    dayArabic: "٢٤",
     month: "April",
     year: "2027",
-    display: "Monday, 26 April 2027",
+    display: "Saturday, 24 April 2027",
     time: "10:00 AM",
     timeSpoken: "Ten o’clock in the morning",
   },
@@ -36,7 +37,7 @@ export const wedding = {
    * Used only to close the calendar hold. It is not published on the page
    * as an end time, because none was given.
    */
-  calendarEndIso: "2027-04-26T13:00:00+01:00",
+  calendarEndIso: "2027-04-24T13:00:00+01:00",
   bismillah: {
     arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
     english: "In the name of Allah, the Most Gracious, the Most Merciful.",
@@ -53,33 +54,72 @@ export const wedding = {
   together: "Together with our families",
   story: {
     eyebrow: "Our story",
-    title: "What they will tell, when they are ready.",
+    title: "Two hearts, one quiet prayer answered.",
     intro:
-      "Two families, two names, and a record still to be written in their own words. Nothing here is invented. The portraits and the sentences are waiting for Morenikeji and Adeyinka.",
+      "With gratitude to Almighty Allah and the blessing of both families, Morenikeji and Adeyinka invite you to witness the beginning of their home together.",
     chapters: [
       {
         image: "groom",
         index: "01",
         kicker: "The groom",
-        title: "Adeyinka",
-        body: "A portrait will be placed in this frame, with a few sentences in his own voice.",
+        title: "Adeyinka Abdulafeez",
+        body: "Grounded in faith, steady in character, and generous in warmth—Adeyinka brings calm, devotion, and quiet strength to every room he enters.",
       },
       {
         image: "bride",
         index: "02",
         kicker: "The bride",
-        title: "Morenikeji",
-        body: "A portrait will be placed in this frame, with a few sentences in her own voice.",
+        title: "Morenikeji Aisha",
+        body: "Graceful in spirit, thoughtful in word, and radiant in kindness—Morenikeji carries a gentle joy that turns every gathering into home.",
       },
       {
         image: "couple",
         index: "03",
         kicker: "Together",
-        title: "The two",
-        body: "A photograph of them together will complete this passage, beside the words they choose to share.",
+        title: "Morenikeji & Adeyinka",
+        body: "What began in mutual respect grew into companionship, shared purpose, and a promise made before family and Allah to walk forward side by side.",
       },
     ],
   },
+  schedule: [
+    {
+      time: "09:30 AM",
+      title: "Arrival of Families & Guests",
+      detail: "Welcome reception and seating inside the main conference hall.",
+    },
+    {
+      time: "10:00 AM",
+      title: "The Nikah Ceremony",
+      detail: "Qur’an recitation, marriage khutbah, and solemnization of the union.",
+    },
+    {
+      time: "11:30 AM",
+      title: "Du’a & Family Portraits",
+      detail: "Prayers for the couple followed by portraits with both families.",
+    },
+    {
+      time: "12:30 PM",
+      title: "Walimah Reception",
+      detail: "Celebratory luncheon, warm fellowship, and music.",
+    },
+  ],
+  notes: [
+    {
+      label: "Attire & Colours",
+      title: "Modest & Formal",
+      detail: "Ivory, emerald green, and champagne gold.",
+    },
+    {
+      label: "Arrival",
+      title: "Doors open at 9:30 AM",
+      detail: "The Nikah begins promptly at 10:00 AM. On-site parking is available at the venue.",
+    },
+    {
+      label: "Wishes & Prayers",
+      title: "Your presence is our gift",
+      detail: "Above all else, we ask for your sincere du’a for a home filled with peace and barakah.",
+    },
+  ],
   rsvp: {
     maxGuests: 5,
     messageLimit: 500,

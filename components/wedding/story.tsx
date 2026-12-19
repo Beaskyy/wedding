@@ -66,7 +66,7 @@ export function Story() {
           <div className="mb-5 flex items-end justify-between gap-6">
             <Eyebrow>Wedding gallery</Eyebrow>
             <p className="text-right text-[0.62rem] uppercase tracking-[0.24em] text-moss">
-              To follow the celebration
+              Moments in Lagos · {wedding.hashtag}
             </p>
           </div>
           <ImagePlaceholder id="gallery" ratio="gallery" treatment="quiet" sizes="100vw" />

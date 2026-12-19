@@ -26,7 +26,7 @@ const arabic = Amiri({
   display: "swap",
 });
 
-const title = `${wedding.bride.first} & ${wedding.groom.first} · 26 April 2027`;
+const title = `${wedding.bride.first} & ${wedding.groom.first} · ${wedding.date.day} ${wedding.date.month} ${wedding.date.year}`;
 const description = `The nikah of ${wedding.bride.full} and ${wedding.groom.full}. ${wedding.date.display}, at ${wedding.date.time}, ${wedding.venue.full}.`;
 
 export const metadata: Metadata = {
