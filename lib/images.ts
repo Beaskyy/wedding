@@ -19,7 +19,7 @@ export const imageSlots = {
     alt: "Portrait of Adeyinka Abdulafeez",
   },
   bride: {
-    src: "/photos/image1.jpeg",
+    src: "/photos/bride.jpg",
     label: "Bride portrait",
     mark: "M",
     alt: "Portrait of Morenikeji Aisha",

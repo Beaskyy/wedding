@@ -13,7 +13,7 @@ export function Celebration() {
             aria-hidden="true"
             lang="ar"
             dir="rtl"
-            className="pointer-events-none absolute top-14 left-24 select-none font-arabic text-[clamp(10.5rem,22vw,18rem)] leading-none text-gold/[0.14] sm:left-28"
+            className="pointer-events-none absolute -top-4 -left-2 select-none font-arabic text-[clamp(10rem,20vw,17rem)] leading-[0.82] text-emerald/[0.08] sm:-left-4"
           >
             {wedding.date.dayArabic}
           </span>
