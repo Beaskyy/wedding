@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ImagePlaceholder } from "@/components/wedding/image-placeholder";
 import { useInvitation } from "@/components/wedding/invitation-shell";
 import { wedding } from "@/lib/wedding";
@@ -11,9 +12,18 @@ export function Hero() {
   const { enteredNow } = useInvitation();
   const reduce = useReducedMotion();
   const rise = enteredNow && reduce !== true;
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 48]);
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   return (
     <section
+      ref={sectionRef}
       id="home"
       data-nav-theme="light"
       className="relative grid min-h-svh grid-cols-1 overflow-x-clip bg-ivory lg:grid-cols-[minmax(0,1.18fr)_minmax(300px,0.82fr)] lg:grid-rows-[1fr_auto]"
@@ -22,16 +32,17 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden select-none"
       >
-        <span
+        <motion.span
           lang="ar"
           dir="rtl"
+          style={reduce ? undefined : { y: watermarkY }}
           className="font-arabic absolute left-3 top-16 text-[clamp(11rem,26vw,22rem)] leading-[0.82] text-emerald/[0.08] sm:left-6 sm:top-20 lg:left-10 lg:top-20"
         >
           {wedding.date.dayArabic}
-        </span>
+        </motion.span>
       </div>
 
-      <div className="relative z-10 flex flex-col justify-end px-5 pt-28 sm:px-8 lg:col-start-1 lg:row-start-1 lg:px-14 lg:pt-32 lg:pb-6">
+      <div className="relative z-10 flex flex-col justify-end px-5 pt-24 sm:px-8 sm:pt-28 lg:col-start-1 lg:row-start-1 lg:px-14 lg:pt-32 lg:pb-6">
         <motion.p
           className="text-[0.68rem] uppercase tracking-[0.34em] text-moss"
           {...riseMotion(rise, 0, 10)}
@@ -84,7 +95,7 @@ export function Hero() {
         </motion.p>
         <a
           href="#story"
-          className="group mb-1 flex flex-col items-center gap-3 text-[0.62rem] uppercase tracking-[0.3em] text-moss"
+          className="group mb-1 flex flex-col items-center gap-3 text-[0.62rem] uppercase tracking-[0.3em] text-moss transition-colors hover:text-emerald"
         >
           <span>Scroll</span>
           <span className="relative h-12 w-px overflow-hidden bg-gold/35" aria-hidden="true">
@@ -97,6 +108,7 @@ export function Hero() {
       <div className="relative z-10 order-2 px-5 py-2 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:px-0 lg:py-24 lg:pr-6">
         <motion.div
           className="flex h-full flex-col"
+          style={reduce ? undefined : { y: portraitY }}
           {...riseMotion(rise, 0.12, 18)}
         >
           <ImagePlaceholder
@@ -105,8 +117,8 @@ export function Hero() {
             treatment="framed"
             priority
             sizes="(min-width: 1024px) 42vw, 92vw"
-            className="min-h-[260px] flex-1 lg:min-h-[480px]"
-            frameClassName="h-[38vh] min-h-[240px] lg:h-[calc(100%-0.75rem)]"
+            className="min-h-[220px] flex-1 lg:min-h-[480px]"
+            frameClassName="h-[34vh] min-h-[220px] sm:h-[38vh] lg:h-[calc(100%-0.75rem)]"
           />
           <p className="mt-3 hidden text-[0.62rem] uppercase tracking-[0.28em] text-moss lg:block">
             {wedding.celebration}

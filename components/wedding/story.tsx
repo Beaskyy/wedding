@@ -25,8 +25,15 @@ export function Story() {
         <ol className="mt-20 space-y-24 lg:mt-32 lg:space-y-36">
           {wedding.story.chapters.map((chapter, index) => {
             const reversed = index === 1;
+            const isTogether = index === 2;
             return (
-              <li key={chapter.index} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
+              <li
+                key={chapter.index}
+                className={cn(
+                  "grid items-center gap-8 lg:grid-cols-12 lg:gap-6",
+                  isTogether && "border-y border-gold/50 bg-[#F5F0E6]/70 px-5 py-12 sm:px-8 lg:px-10 lg:py-16",
+                )}
+              >
                 <Reveal
                   className={cn("lg:col-span-5", reversed && "lg:col-start-8 lg:row-start-1")}
                 >
@@ -35,6 +42,7 @@ export function Story() {
                     ratio={chapter.image === "couple" ? "couple" : "portrait"}
                     treatment={reversed ? "plain" : "framed"}
                     sizes="(min-width: 1024px) 36vw, 100vw"
+                    zoomable
                   />
                 </Reveal>
                 <Reveal
@@ -53,7 +61,11 @@ export function Story() {
                   <h3 className="mt-3 font-display text-[clamp(2.6rem,4vw,4.2rem)] leading-none tracking-[-0.03em] text-emerald">
                     {chapter.title}
                   </h3>
-                  <p className="mt-6 max-w-md font-display text-[clamp(1.45rem,2vw,1.9rem)] italic leading-snug text-charcoal">
+                  <p
+                    className={cn(
+                      "mt-6 max-w-md border-l border-gold/60 pl-5 font-display text-[clamp(1.45rem,2vw,1.9rem)] italic leading-snug text-charcoal",
+                    )}
+                  >
                     {chapter.body}
                   </p>
                 </Reveal>
@@ -69,7 +81,7 @@ export function Story() {
               Moments in Lagos · {wedding.hashtag}
             </p>
           </div>
-          <ImagePlaceholder id="gallery" ratio="gallery" treatment="quiet" sizes="100vw" />
+          <ImagePlaceholder id="gallery" ratio="gallery" treatment="quiet" sizes="100vw" zoomable />
         </Reveal>
       </div>
     </section>

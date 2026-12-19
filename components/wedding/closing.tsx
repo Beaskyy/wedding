@@ -33,15 +33,18 @@ export function Closing() {
           <p className="mt-8 font-display text-3xl italic text-gold">{wedding.hashtag}</p>
         </Reveal>
       </div>
-      <div className="relative border-t border-ivory/15">
+      <div className="no-print relative border-t border-ivory/15">
         <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-4 px-5 py-6 text-[0.66rem] uppercase tracking-[0.26em] text-ivory/60 sm:flex-row sm:items-center sm:px-8 lg:px-14">
           <p>An invitation · {wedding.celebration}</p>
-          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {wedding.navigation.map((item) => (
               <a key={item.href} href={item.href} className="hover:text-gold">
                 {item.label}
               </a>
             ))}
+            <a href="#home" className="text-gold hover:text-ivory">
+              Back to top ↑
+            </a>
           </nav>
         </div>
       </div>

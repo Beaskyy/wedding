@@ -26,10 +26,12 @@ const arabic = Amiri({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fisha.wedding";
 const title = `${wedding.bride.first} & ${wedding.groom.first} · ${wedding.date.day} ${wedding.date.month} ${wedding.date.year}`;
 const description = `The nikah of ${wedding.bride.full} and ${wedding.groom.full}. ${wedding.date.display}, at ${wedding.date.time}, ${wedding.venue.full}.`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title,
   description,
   applicationName: `${wedding.bride.first} & ${wedding.groom.first}`,
@@ -70,7 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body suppressHydrationWarning className="min-h-full bg-ivory text-charcoal">
         <Script id="invite-state" strategy="beforeInteractive">
-          {`try{if(sessionStorage.getItem("fisha-invitation")==="open"){document.documentElement.dataset.invite="open"}}catch(e){}`}
+          {`try{if(sessionStorage.getItem("fisha-invitation")==="open"||(location.hash&&location.hash!=="#home")){document.documentElement.dataset.invite="open"}}catch(e){}`}
         </Script>
         <noscript>
           <style>{`.invite-cover{display:none !important}header{visibility:visible !important}`}</style>
