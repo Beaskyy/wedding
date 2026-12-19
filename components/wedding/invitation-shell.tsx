@@ -1,8 +1,9 @@
 "use client";
 
 import { createContext, useContext, useLayoutEffect, useState, useSyncExternalStore } from "react";
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { Monogram } from "@/components/wedding/monogram";
+import { Star } from "@/components/wedding/ornament";
 import { wedding } from "@/lib/wedding";
 
 const STORAGE_KEY = "fisha-invitation";
@@ -17,6 +18,9 @@ function subscribe(listener: () => void) {
 
 function openedFromStorage() {
   if (memoryOpened) return true;
+  if (typeof window !== "undefined" && window.location.hash && window.location.hash !== "#home") {
+    return true;
+  }
   try {
     return sessionStorage.getItem(STORAGE_KEY) === "open";
   } catch {
@@ -53,6 +57,8 @@ export function InvitationShell({ children }: { children: React.ReactNode }) {
   const restored = useSyncExternalStore(subscribe, openedFromStorage, () => false);
   const [enteredNow, setEnteredNow] = useState(false);
   const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
   useLayoutEffect(() => {
     if (restored || document.documentElement.dataset.invite === "open") return;
@@ -75,7 +81,15 @@ export function InvitationShell({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <InvitationContext.Provider value={{ enteredNow, enter }}>
-        <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-px bg-gold" aria-hidden="true" />
+        <div
+          className="no-print pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] bg-gold/25"
+          aria-hidden="true"
+        >
+          <motion.div
+            className="h-full origin-left bg-gold"
+            style={{ scaleX: reduce ? scrollYProgress : scaleX }}
+          />
+        </div>
         <AnimatePresence>
           {restored ? null : <Intro onEnter={enter} instant={reduce === true} />}
         </AnimatePresence>
@@ -101,18 +115,35 @@ function Intro({ onEnter, instant }: { onEnter: () => void; instant: boolean }) 
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: instant ? 0 : 0.85, ease } }}
     >
-      <div className="flex items-center justify-between px-5 py-6 sm:px-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-3 border border-gold/40 sm:inset-6"
+      >
+        <Star className="absolute -top-1.5 -left-1.5 text-gold" />
+        <Star className="absolute -top-1.5 -right-1.5 text-gold" />
+        <Star className="absolute -bottom-1.5 -left-1.5 text-gold" />
+        <Star className="absolute -bottom-1.5 -right-1.5 text-gold" />
+        <span
+          lang="ar"
+          dir="rtl"
+          className="font-arabic absolute top-14 left-6 select-none text-[clamp(8rem,22vw,16rem)] leading-none text-emerald/[0.04]"
+        >
+          {wedding.date.dayArabic}
+        </span>
+      </div>
+
+      <div className="relative flex items-center justify-between px-7 py-8 sm:px-12 sm:py-10">
         <Monogram />
         <button
           type="button"
           onClick={onEnter}
-          className="text-[0.68rem] uppercase tracking-[0.28em] text-moss underline-offset-4 hover:text-emerald hover:underline"
+          className="text-[0.68rem] uppercase tracking-[0.28em] text-moss underline-offset-4 transition-colors hover:text-emerald hover:underline"
         >
           Skip
         </button>
       </div>
 
-      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-6 pb-16 text-center">
+      <div className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-8 pb-16 text-center">
         <p
           id="invite-bismillah"
           lang="ar"
@@ -138,14 +169,18 @@ function Intro({ onEnter, instant }: { onEnter: () => void; instant: boolean }) 
         <p className={instant ? "mt-5 font-display text-[clamp(1.35rem,2.4vw,1.85rem)] italic text-emerald/80" : "invite-rise invite-d3 mt-5 font-display text-[clamp(1.35rem,2.4vw,1.85rem)] italic text-emerald/80"}>
           {wedding.invitationLine}
         </p>
+        <p className={instant ? "mt-4 text-[0.68rem] uppercase tracking-[0.3em] text-gold-ink" : "invite-rise invite-d4 mt-4 text-[0.68rem] uppercase tracking-[0.3em] text-gold-ink"}>
+          {wedding.date.day} {wedding.date.month} {wedding.date.year} · {wedding.venue.city}
+        </p>
 
         <button
           type="button"
           onClick={onEnter}
-          className="group relative mt-12 px-12 py-4 text-[0.7rem] uppercase tracking-[0.34em]"
+          className="group relative mt-12 overflow-hidden px-12 py-4 text-[0.7rem] uppercase tracking-[0.34em] transition-colors duration-500 hover:text-ivory"
           id="enter-invitation"
         >
-          <span className="absolute inset-0 border border-emerald/25 transition-colors duration-500 group-hover:border-gold" />
+          <span className="absolute inset-0 border border-emerald/25 transition-colors duration-500 group-hover:border-emerald" />
+          <span className="absolute inset-0 origin-bottom scale-y-0 bg-emerald transition-transform duration-500 ease-out group-hover:scale-y-100" />
           <span className="relative">Enter</span>
         </button>
       </div>

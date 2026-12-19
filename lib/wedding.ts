@@ -30,6 +30,7 @@ export const wedding = {
     city: "Lagos",
     country: "Nigeria",
     full: "International Conference Centre, Lagos, Nigeria",
+    accessNote: "Main Conference Hall · On-site guest parking available",
     mapsUrl:
       "https://www.google.com/maps/search/?api=1&query=International%20Conference%20Centre%2C%20Lagos%2C%20Nigeria",
   },
@@ -120,7 +121,35 @@ export const wedding = {
       detail: "Above all else, we ask for your sincere du’a for a home filled with peace and barakah.",
     },
   ],
+  faq: [
+    {
+      question: "What time should guests arrive?",
+      answer:
+        "Doors open at 9:30 AM for family welcomes and seating. The Nikah ceremony begins promptly at 10:00 AM, followed by Du’a and the Walimah luncheon.",
+    },
+    {
+      question: "What is the dress code for the day?",
+      answer:
+        "Modest and formal celebration attire. Our palette draws on ivory, emerald green, and champagne gold—feel free to echo these tones if you wish.",
+    },
+    {
+      question: "May we take photographs during the Nikah?",
+      answer:
+        "Yes, warmly—we only ask that phones remain silenced and flashes off during the Qur’an recitation and marriage khutbah so everyone stays present.",
+    },
+    {
+      question: "Is parking available at the venue?",
+      answer:
+        "Yes. Dedicated guest parking is available on-site at the International Conference Centre, with stewards guiding arrivals from 9:30 AM.",
+    },
+    {
+      question: "Can I bring additional family members or children?",
+      answer:
+        "Please include everyone in your party when submitting your RSVP (up to 5 guests per invitation) so we can arrange comfortable seating.",
+    },
+  ],
   rsvp: {
+    deadline: "10 April 2027",
     maxGuests: 5,
     messageLimit: 500,
   },
@@ -133,6 +162,7 @@ export const wedding = {
     { href: "#story", label: "Our Story" },
     { href: "#celebration", label: "The Celebration" },
     { href: "#venue", label: "Venue" },
+    { href: "#faq", label: "Guest Guide" },
     { href: "#rsvp", label: "RSVP" },
   ],
 } as const;

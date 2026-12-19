@@ -156,7 +156,8 @@ html:not([data-invite="open"]) header {
 }
 
 .nav-link:hover,
-.nav-link:focus-visible {
+.nav-link:focus-visible,
+.nav-link[data-active="true"] {
   background-size: 100% 1px;
 }
 
@@ -249,5 +250,26 @@ summary:focus-visible {
 
   .scroll-gleam {
     transform: translateY(40%);
+  }
+}
+
+@media print {
+  .invite-cover,
+  .no-print,
+  #rsvp form {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  section,
+  footer {
+    break-inside: avoid;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
   }
 }

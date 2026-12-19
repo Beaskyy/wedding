@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { GeometricField } from "@/components/wedding/ornament";
 import { NIKAH_AT, wedding } from "@/lib/wedding";
 
 type Remaining = {
@@ -46,8 +47,13 @@ export function Countdown() {
       : `${remaining.days} days, ${remaining.hours} hours and ${remaining.minutes} minutes until the nikah.`;
 
   return (
-    <section data-nav-theme="dark" className="bg-emerald py-20 text-ivory sm:py-24 lg:py-28" aria-labelledby="countdown-title">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-14">
+    <section
+      data-nav-theme="dark"
+      className="relative overflow-hidden bg-emerald py-20 text-ivory sm:py-24 lg:py-28"
+      aria-labelledby="countdown-title"
+    >
+      <GeometricField className="pointer-events-none text-gold/[0.08]" />
+      <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-14">
         <p id="countdown-title" className="text-[0.68rem] uppercase tracking-[0.34em] text-gold">
           Until the nikah
         </p>
@@ -75,13 +81,21 @@ export function Countdown() {
           </div>
         )}
 
-        <p className="mt-12 border-t border-gold/40 pt-6 text-[0.68rem] uppercase tracking-[0.28em] text-ivory/70">
-          {wedding.date.display}
-          <span className="px-3 text-gold">·</span>
-          {wedding.date.time}
-          <span className="px-3 text-gold">·</span>
-          {wedding.venue.city}
-        </p>
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-gold/40 pt-6 sm:flex-row sm:items-center">
+          <p className="text-[0.68rem] uppercase tracking-[0.28em] text-ivory/70">
+            {wedding.date.display}
+            <span className="px-3 text-gold">·</span>
+            {wedding.date.time}
+            <span className="px-3 text-gold">·</span>
+            {wedding.venue.city}
+          </p>
+          <a
+            href="#rsvp"
+            className="no-print text-[0.68rem] uppercase tracking-[0.28em] text-gold transition-colors hover:text-ivory"
+          >
+            Confirm attendance →
+          </a>
+        </div>
       </div>
     </section>
   );

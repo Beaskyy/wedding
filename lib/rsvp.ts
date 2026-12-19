@@ -5,9 +5,11 @@ export type Attendance = "attending" | "declining";
 export type RsvpSubmission = {
   fullName: string;
   email: string;
+  phone?: string;
   attendance: Attendance | "";
   guests: number;
   message: string;
+  website?: string;
 };
 
 export type RsvpField = keyof RsvpSubmission;
@@ -33,12 +35,14 @@ export type RsvpFailure = {
 export type RsvpResponse = RsvpSuccess | RsvpFailure;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE = /^[+\d][\d\s().-]{6,19}$/;
 const NAME = /^[\p{L}][\p{L}\s.'’-]*[\p{L}.]$/u;
 
 export function validateRsvp(input: RsvpSubmission): RsvpErrors {
   const errors: RsvpErrors = {};
   const fullName = input.fullName.trim();
   const email = input.email.trim();
+  const phone = (input.phone ?? "").trim();
   const message = input.message.trim();
 
   if (!fullName) {
@@ -49,6 +53,10 @@ export function validateRsvp(input: RsvpSubmission): RsvpErrors {
 
   if (email && (email.length > 120 || !EMAIL.test(email))) {
     errors.email = "That email does not look complete.";
+  }
+
+  if (phone && !PHONE.test(phone)) {
+    errors.phone = "Please enter a valid phone or WhatsApp number.";
   }
 
   if (input.attendance !== "attending" && input.attendance !== "declining") {
@@ -73,6 +81,7 @@ export function normalizeRsvp(input: RsvpSubmission): RsvpSubmission {
   return {
     fullName: input.fullName.trim(),
     email: input.email.trim(),
+    phone: (input.phone ?? "").trim(),
     attendance: input.attendance,
     guests: input.attendance === "attending" ? input.guests : 0,
     message: input.message.trim(),

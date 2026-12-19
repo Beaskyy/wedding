@@ -1,7 +1,10 @@
 import { CalendarActions } from "@/components/wedding/calendar-actions";
+import { CopyChip } from "@/components/wedding/copy-chip";
+import { GuestGuide } from "@/components/wedding/guest-guide";
 import { ImagePlaceholder } from "@/components/wedding/image-placeholder";
 import { Eyebrow } from "@/components/wedding/ornament";
 import { Reveal } from "@/components/wedding/reveal";
+import { VenueMap } from "@/components/wedding/venue-map";
 import { wedding } from "@/lib/wedding";
 
 export function Celebration() {
@@ -47,8 +50,11 @@ export function Celebration() {
             </div>
             <div className="border-t border-gold/70 pt-6">
               <dt className="text-[0.66rem] uppercase tracking-[0.3em] text-moss">Hashtag</dt>
-              <dd className="mt-3 font-display text-[clamp(2rem,3vw,2.8rem)] italic text-emerald">
-                {wedding.hashtag}
+              <dd className="mt-3 flex flex-wrap items-center justify-between gap-4">
+                <span className="font-display text-[clamp(2rem,3vw,2.8rem)] italic text-emerald">
+                  {wedding.hashtag}
+                </span>
+                <CopyChip value={wedding.hashtag} label="Copy hashtag" />
               </dd>
             </div>
           </dl>
@@ -67,15 +73,20 @@ export function Celebration() {
           <p className="mt-5 font-display text-2xl italic text-charcoal">
             {wedding.venue.city}, {wedding.venue.country}
           </p>
-          <a
-            href={wedding.venue.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-3 text-[0.68rem] uppercase tracking-[0.28em] text-emerald"
-          >
-            <span className="h-px w-8 bg-gold" aria-hidden="true" />
-            Open in Maps
-          </a>
+          <p className="mt-3 text-sm text-moss">{wedding.venue.accessNote}</p>
+          <div className="no-print mt-8 flex flex-wrap items-center gap-5">
+            <a
+              href={wedding.venue.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-3 text-[0.68rem] uppercase tracking-[0.28em] text-emerald"
+            >
+              <span className="h-px w-8 bg-gold transition-all duration-300 group-hover:w-12" aria-hidden="true" />
+              Open in Maps
+            </a>
+            <CopyChip value={wedding.venue.full} label="Copy address" />
+          </div>
+          <VenueMap />
         </Reveal>
         <Reveal className="lg:col-span-7" delay={0.08}>
           <ImagePlaceholder
@@ -83,6 +94,7 @@ export function Celebration() {
             ratio="landscape"
             treatment="plain"
             sizes="(min-width: 1024px) 52vw, 100vw"
+            zoomable
           />
         </Reveal>
       </div>
@@ -99,12 +111,17 @@ export function Celebration() {
           <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.08}>
             <ol className="divide-y divide-gold/60 border-y border-gold/60">
               {wedding.schedule.map((item) => (
-                <li key={item.time} className="grid gap-3 py-6 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline sm:gap-6">
+                <li
+                  key={item.time}
+                  className="group grid gap-3 py-6 transition-colors duration-300 hover:bg-[#F3EEE4]/60 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline sm:gap-6 sm:px-3 sm:-mx-3"
+                >
                   <p className="text-[0.72rem] uppercase tracking-[0.26em] text-gold-ink tabular-nums">
                     {item.time}
                   </p>
                   <div>
-                    <h3 className="font-display text-2xl leading-snug text-emerald">{item.title}</h3>
+                    <h3 className="font-display text-2xl leading-snug text-emerald transition-colors group-hover:text-forest">
+                      {item.title}
+                    </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-charcoal/80">{item.detail}</p>
                   </div>
                 </li>
@@ -125,6 +142,8 @@ export function Celebration() {
           ))}
         </Reveal>
       </div>
+
+      <GuestGuide />
     </section>
   );
 }
