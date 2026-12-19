@@ -25,7 +25,7 @@ export function Hero() {
         <span
           lang="ar"
           dir="rtl"
-          className="font-arabic absolute right-3 top-20 text-[clamp(13rem,32vw,28rem)] leading-none text-gold/[0.13] sm:right-8 lg:right-[42%] lg:top-16"
+          className="font-arabic absolute left-3 top-16 text-[clamp(11rem,26vw,22rem)] leading-[0.82] text-emerald/[0.08] sm:left-6 sm:top-20 lg:left-10 lg:top-20"
         >
           {wedding.date.dayArabic}
         </span>
