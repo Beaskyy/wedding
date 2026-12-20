@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Cormorant_Garamond, DM_Sans } from "next/font/google";
-import Script from "next/script";
+import { InviteStateScript } from "@/components/wedding/invite-state-script";
 import { wedding } from "@/lib/wedding";
 import "./globals.css";
 
@@ -71,9 +71,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${sans.variable} ${arabic.variable} h-full antialiased`}
     >
       <body suppressHydrationWarning className="min-h-full bg-ivory text-charcoal">
-        <Script id="invite-state" strategy="beforeInteractive">
-          {`try{if(sessionStorage.getItem("fisha-invitation")==="open"||(location.hash&&location.hash!=="#home")){document.documentElement.dataset.invite="open"}}catch(e){}`}
-        </Script>
+        <InviteStateScript />
         <noscript>
           <style>{`.invite-cover{display:none !important}header{visibility:visible !important}`}</style>
         </noscript>

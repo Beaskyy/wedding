@@ -60,7 +60,7 @@ export const wedding = {
       "With gratitude to Almighty Allah and the blessing of both families, Morenikeji and Adeyinka invite you to witness the beginning of their home together.",
     chapters: [
       {
-        image: "image",
+        image: "groom",
         index: "01",
         kicker: "The groom",
         title: "Adeyinka Abdulafeez",
