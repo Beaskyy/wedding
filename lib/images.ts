@@ -14,7 +14,7 @@ export const imageSlots = {
     objectPosition: "object-center",
   },
   groom: {
-    src: null,
+    src: "/photos/image2.png",
     label: "Groom portrait",
     mark: "A",
     alt: "Portrait of Adeyinka Abdulafeez",
