@@ -76,8 +76,21 @@ export function Rsvp() {
         </p>
       </div>
 
-      <div data-nav-theme="light" className="bg-[#F7F3EB] px-5 py-16 sm:px-8 lg:px-16 lg:py-28">
-        <AnimatePresence mode="wait">
+      <div
+        data-nav-theme="light"
+        className="relative overflow-hidden bg-[#F7F3EB] px-5 py-16 sm:px-8 lg:px-16 lg:py-28"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden select-none"
+        >
+          <span className="font-display text-[clamp(10rem,24vw,20rem)] leading-none tracking-[0.08em] text-emerald/[0.05]">
+            {wedding.monogram.left} {wedding.monogram.right}
+          </span>
+        </div>
+
+        <div className="relative z-10">
+          <AnimatePresence mode="wait">
           {status === "success" ? (
             <Success key="success" fields={fields} onRevise={() => setStatus("idle")} />
           ) : (
@@ -293,6 +306,7 @@ export function Rsvp() {
             </motion.form>
           )}
         </AnimatePresence>
+        </div>
       </div>
     </section>
   );
